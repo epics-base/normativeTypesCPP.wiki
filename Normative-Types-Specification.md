@@ -5,15 +5,6 @@ EPICS V4 Normative Types
 EPICS V4 Normative Types, Editors Draft, 16-Mar-2015
 ----------------------------------------------------
 
-Latest version:
-:   [normativeTypes.html](http://epics-pvdata.sourceforge.net/alpha/normativeTypes/normativeTypes.html)
-
-This version:
-:   [normativeTypes\_20150316.html](http://epics-pvdata.sourceforge.net/alpha/normativeTypes/normativeTypes_20150316.html)
-
-Previous version:
-:   [normativeTypes\_20121018.html](http://epics-pvdata.sourceforge.net/alpha/normativeTypes/normativeTypes_20121018.html)
-
 Editors:
 :   Greg White, SLAC
 :   Bob Dalesio, BNL
