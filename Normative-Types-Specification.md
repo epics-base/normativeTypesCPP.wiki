@@ -178,7 +178,7 @@ systems.
 The EPICS 7 module [pvData](https://github.com/epics-base/pvDataCPP) [bib:pvdata](#bib:pvdata)
 supplies a typing mechanism and object management API for efficiently
 defining, creating, accessing and updating memory resident structured
-data. EPICS V4 module pvAccess [bib:pvaccess](#bib:pvaccess){.bib}
+data. EPICS V4 module pvAccess [bib:pvaccess](#bib:pvaccess)
 supports the efficient exchange of pvData defined data between EPICS V4
 network peers. The EPICS V4 Normative Types specification defines some
 general purpose data types that build on pvData. These are designed to
@@ -228,7 +228,7 @@ elements being taken from the same numbered elements of each array.
       alarm_t     alarm         : opt
       time_t      timeStamp     : opt
 
-Description of Normative Types {#description_of_normative_types}
+Description of Normative Types
 ------------------------------
 
 All the EPICS V4 Normative Types are defined as particular structure
@@ -239,7 +239,7 @@ single int, since all Normative Types optionally include descriptor,
 alarm and timestamp. The fields of any given Ntype datum instance can be
 ascertained at runtime using the [pvData Field introspection
 interface](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#introspection_interfaces)
-[bib:pvdata](#bib:pvdata){.bib}.
+[bib:pvdata](#bib:pvdata).
 
 See the [Normative Type instance
 self-identification](#normative_type_instance_self-identification)
@@ -644,7 +644,7 @@ the status of the process.
 
 Processes in EPICS V3 and V4 IOCs include extensive support for
 evaluating alarm conditions. The definition of the fields in an
-[alarm]{.term} are given in [bib:epicsrecref](#bib:epicsrecref){.bib}.
+[alarm]{.term} are given in [bib:epicsrecref](#bib:epicsrecref).
 The field is a structure describing an alarm. It is implemented as a
 pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
@@ -663,20 +663,20 @@ severity
 :   severity is defined as an int (not an [enum\_t]{.nterm}), but MUST
     be functionally interpreted as the enumeration {noAlarm, minorAlarm,
     majorAlarm, invalidAlarm, undefinedAlarm } indexed from noAlarm=0
-    [bib:epicsrecref](#bib:epicsrecref){.bib}.
+    [bib:epicsrecref](#bib:epicsrecref).
 
 status
 :   status is defined as an int (not an [enum\_t]{.nterm}), but MUST be
     functionally interpreted as the enumeration {noStatus, deviceStatus,
     driverStatus, recordStatus, dbStatus, confStatus, undefinedStatus,
     clientStatus } indexed from noStatus=0
-    [bib:epicsrecref](#bib:epicsrecref){.bib}.
+    [bib:epicsrecref](#bib:epicsrecref).
 
 message
 :   A message string.
 
 Interpretation MUST be as with V3 IOC record processing, as described in
-the EPICS Reference Manual [bib:epicsrecref](#bib:epicsrecref){.bib}.
+the EPICS Reference Manual [bib:epicsrecref](#bib:epicsrecref).
 
 #### alarm\_t\[\]
 
