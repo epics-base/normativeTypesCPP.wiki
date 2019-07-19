@@ -175,10 +175,10 @@ document, as opposed to implemented software; and that conformance to
 these semantics is a necessary condition for interoperability of using
 systems.
 
-The EPICS 7 module [pvData](https://github.com/epics-base/pvDataCPP) [bib:pvdata](#bib:pvdata)
+The EPICS (7) module [pvData](https://github.com/epics-base/pvDataCPP) [bib:pvdata](#bib:pvdata)
 supplies a typing mechanism and object management API for efficiently
 defining, creating, accessing and updating memory resident structured
-data. EPICS V4 module pvAccess [bib:pvaccess](#bib:pvaccess)
+data. EPICS module [pvAccess](https://github.com/epics-base/pvAccessCPP) [bib:pvaccess](#bib:pvaccess)
 supports the efficient exchange of pvData defined data between EPICS V4
 network peers. The EPICS V4 Normative Types specification defines some
 general purpose data types that build on pvData. These are designed to
@@ -247,7 +247,7 @@ section below for more on how to examine a given pvData instance to see
 which fields it includes. That section also includes how to mark a
 pvData instance as a Normative Type, and how to look for that mark.
 
-[Definition]{style="font-weight:bold;"}: Normative Type
+**Definition**: Normative Type
 
 The Normative Types definitions in this document each have the following
 general form:
@@ -263,8 +263,7 @@ general form:
     senders must encode the fields in the order described in this
     document.
 
-### Linguistic conventions used in this document {#linguistic_conventions_used_in_this_document}
-
+### Linguistic conventions used in this document
 A Normative Type can be used both for sending data from client to
 service and from service to client. In this document we refer generally
 to an *agent*, being either a client or a server. If the agent is
@@ -275,21 +274,16 @@ being the agent that is doing the sending.
 The word \"Ntype\" is used as a short form of \"Normative Type\".
 
 The Normative Type data descriptions are given with the syntactic
-conventions and grammar given below. The types are described in the
-[pvData \"Meta\"
-Language](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#pvdata_meta_language).
-A BNF-like syntax is used in order to add clear distinctions between
-symbol types, particularly terminality, recurrence, which names a user
+conventions and grammar given below. The types are described in a BNF-like syntax in order to add clear distinctions between symbol types, particularly terminality, recurrence, which names a user
 is expected to add and which are predefined. This syntax is essentially
 Extended Backus-Naur Form (EBNF), with some slight modifications to
-preserve the order of terms and the rules for line ends and indentation
-in the pvData Meta language.
+preserve the order of terms and the rules for line ends and indentation.
 
 The syntactic conventions are as follows.
 
 First, the conventions for terminal and non-terminal types are:
 
--   [italics]{.nterm} - a non-terminal. These are used to stand for a
+-   *italics* - a non-terminal. These are used to stand for a
     choice of pvData type, or named sequence of fields, or for a
     specific structure or union, and hence non-terminal.
 -   [plaintext]{.term} - terminals. These will be either a pvData Meta
@@ -304,12 +298,12 @@ First, the conventions for terminal and non-terminal types are:
 -   [name]{.user} - A user-provided label name.A programmer using the
     Normative Type will choose what goes in the \<\>.
 
-So, for example, [[scalar\_t]{.nterm}](#scalar_t) is non-terminal as it
+So, for example, *scalar\_t*(#scalar_t) is non-terminal as it
 stands for a choice of pvData type and [[time\_t]{.nterm}](#time_t) is
 non-terminal because it stands for a particular structure. On the other
-hand, in the definition of [time\_t]{.nterm}, [long]{.term} and
+hand, in the definition of *time\_t*, [long]{.term} and
 [secondsPastEpoch]{.term} are a keyword and a label respectively, and so
-are terminal, and the columns of [[NTTable]{.nterm}](#nttable),
+are terminal, and the columns of *NTTable*(#nttable),
 [colname]{.user}, are user-provided labels.
 
 In this section \<\> will also be used for describing patterns of
@@ -421,7 +415,7 @@ A field may be optional, and may be described along with a comment:
 
 where:
 
-\<[NormativeType]{.nterm}\>
+\<*NormativeType*\>
 :   The name of the Normative Type being defined.
 
 [pvDataField]{.user}
@@ -462,7 +456,7 @@ For example, a definition meeting this pattern would be
         alarm_t             alarm       :opt
         time_t              timeStamp   :opt
 
-Normative Type Fields {#normative_type_fields}
+Normative Type Fields
 ---------------------
 
 This section defines the fields that may appear in a Normative Type\'s
@@ -497,7 +491,7 @@ Each field of a Normative Type will typically be one of the following:
 
 although some examples may have fields of other types.
 
-### Simple Normative Type fields - scalar and scalar array types {#simple_normative_type_fields_-_scalar_and_scalar_array_types}
+### Simple Normative Type fields - scalar and scalar array types
 
 Note that of all the Normative Type fields only [scalar\_t]{.nterm} and
 [scalar\_t\[\]]{.nterm} are of simple type, that is, having a single
@@ -549,7 +543,7 @@ implemented with a pvData field of type
     |  double[]   // array of double precision IEEE 754
     |  string[]   // array of UTF-8 *
 
-### Structured Normative Type fields {#structured_normative_type_fields}
+### Structured Normative Type fields
 
 This subsection defines those fields of a Normative Type structure
 definition that are themselves structures or arrays of structures.
@@ -1005,7 +999,7 @@ each element of which is a union (the same one in each case) of the form
 
     any[] | union_t[]
 
-Normative Type Metadata {#normative_type_metadata}
+Normative Type Metadata
 -----------------------
 
 Metadata are included in runtime instances of Normative Types. The
@@ -1013,7 +1007,7 @@ metadata includes to which Normative Type the structure instance
 conforms, version information, and other data to aid efficient
 processing, diagnostics and displays.
 
-### Normative Type instance self-identification {#normative_type_instance_self-identification}
+### Normative Type instance self-identification
 
 Normative Type instance data MUST identify themselves as such by
 including an identifying string. That is the [Normative Type
@@ -1211,7 +1205,7 @@ An object of Normative Type may optionally include a timeStamp field.
 
     time_t timeStamp   :opt     // Event time
 
-General Normative Types {#general_normative_types}
+General Normative Types
 -----------------------
 
 The General Normative Types are for encapsulating data of any kind of
@@ -2199,7 +2193,7 @@ Where dispersion is a measure of the standard deviation, which estimator
 of the standard deviation \[1/N or 1/(N-1)\] was used, is also not
 defined normatively.
 
-Appendix A: Possible Future Additions to this Specification {#appendix_a:_possible_future_additions_to_this_specification}
+Appendix A: Possible Future Additions to this Specification
 -----------------------------------------------------------
 
 ### NTUnion
@@ -2282,7 +2276,7 @@ userTag
 
 []{#normative_ntype_list}
 
-Appendix B: Normative Type Identifiers {#appendix_b:_normative_type_identifiers}
+Appendix B: Normative Type Identifiers
 --------------------------------------
 
 This Appendix describes the Normative Type Identifiers of the abstract
