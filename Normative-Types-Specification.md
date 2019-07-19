@@ -34,7 +34,7 @@ Database Request types (commonly known as \"DBR\" types), although
 Normative Types extend the concept to structured data and operate at a
 higher level in a complex control system, or data exchange, than DBR
 types. Also, Normative Types may be used purely for data exchange though
-the dynamic data exchange interfaces offered by EPICS V4\'s pvAccess and
+the dynamic data exchange interfaces offered by EPICS pvAccess and
 pvData modules, such as pvDatabase or pvAccess RPC servers.
 
 For more information about EPICS, please refer to the home page of the
