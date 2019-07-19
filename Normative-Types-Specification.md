@@ -81,35 +81,34 @@ The terms MUST, MUST NOT, SHOULD, SHOULD NOT, REQUIRED, and MAY when
 highlighted (through style sheets, and in uppercase in the source) are
 used in accordance with RFC 2119 \[RFC2119\]. The term NOT REQUIRED (not
 defined in RFC 2119) indicates exemption.
-:::
 
-::: 
+
 Table of Contents
 -----------------
 
 [Introduction](#introduction)
 
-[Description of Normative Types](#description_of_normative_types)
+[Description of Normative Types](#description-of-normative-types)
 
 1.  [Linguistic conventions used in this
-    document](#linguistic_conventions_used_in_this_document)
+    document](#linguistic-conventions-used-in-this-document)
 
 [Normative Type Fields](#normative_type_fields)
 
 1.  [Simple Normative Type fields - scalar and scalar array
-    types](#simple_normative_type_fields_-_scalar_and_scalar_array_types)
+    types](#simple-normative-type-fields-\--scalar-and-scalar-array-types)
 2.  [Structured Normative Type
-    fields](#structured_normative_type_fields)
-3.  [Union Normative Type fields](#union_normative_type_fields)
+    fields](#structured-normative-type-fields)
+3.  [Union Normative Type fields](#union-normative-type-fields)
 
-[Normative Type Metadata](#normative_type_metadata)
+[Normative Type Metadata](#normative-type-metadata)
 
 1.  [Normative Type instance
-    self-identification](#normative_type_instance_self-identification)
+    self-identification](#normative-type-instance-self-\--identification)
 2.  [Standard optional metadata
-    fields](#standard_optional_metadata_fields)
+    fields](#standard-optional-metadata-fields)
 
-[General Normative Types](#general_normative_types)
+[General Normative Types](#general-normative-types)
 
 1.  [NTScalar](#ntscalar)
 2.  [NTScalarArray](#ntscalararray)
@@ -120,7 +119,7 @@ Table of Contents
 7.  [NTTable](#nttable)
 8.  [NTAttribute](#ntattribute)
 
-[Specific Normative Types](#specific_normative_types)
+[Specific Normative Types](#specific-normative-types)
 
 1.  [NTMultiChannel](#ntmultichannel)
 2.  [NTNDArray](#ntndarray)
@@ -129,18 +128,16 @@ Table of Contents
 5.  [NTAggregate](#ntaggregate)
 
 [Appendix A: Possible Future Additions to this
-Specification](#appendix_a:_possible_future_additions_to_this_specification)
+Specification](#appendix-a:-possible-future-additions-to-this-specification)
 
 1.  [NTUnion](#ntunion)
 2.  [NTScalarMultiChannel](#ntscalarmultichannel)
 
 [Appendix B: Normative Type
-Identifiers](#appendix_b:_normative_type_identifiers)
+Identifiers](#appendix-b:-normative-type-identifiers)
 
 [Bibliography](#bibliography)
-:::
 
-:::
 
 ------------------------------------------------------------------------
 
