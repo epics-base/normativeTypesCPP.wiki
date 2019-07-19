@@ -48,8 +48,7 @@ pvData modules, such as pvDatabase or pvAccess RPC servers.
 
 For more information about EPICS, please refer to the home page of the
 [Experimental Physics and Industrial Control
-System](http://www.aps.anl.gov/epics/), and to the homepage of [EPICS
-Version 4](http://epics-pvdata.sourceforge.net/).
+System](http://epics-controls.org).
 
 Status of this Document
 -----------------------
