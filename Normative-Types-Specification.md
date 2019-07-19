@@ -274,25 +274,25 @@ First, the conventions for terminal and non-terminal types are:
 -   *italics* - a non-terminal. These are used to stand for a
     choice of pvData type, or named sequence of fields, or for a
     specific structure or union, and hence non-terminal.
--   [plaintext]{.term} - terminals. These will be either a pvData Meta
+-   `plaintext` - terminals. These will be either a pvData Meta
     Language keyword or a label. The Meta language keywords consist of
-    [structure]{.term}, [union]{.term}, [any]{.term}, the scalar type
-    keywords ([boolean]{.term}, [byte]{.term}, [short]{.term},
-    [int]{.term}, [long]{.term}, [double]{.term}, [ubyte]{.term},
-    [ushort]{.term}, [uint]{.term}, [ulong]{.term}, [float]{.term},
-    [double]{.term} and [string]{.term}) and the corresponding arrays
-    [structure\[\]]{.term}, [union\[\]]{.term}, [any\[\]]{.term}, and
-    scalar arrays (e.g. [int\[\]]{.term}, [double\[\]]{.term}).
--   [name]{.user} - A user-provided label name.A programmer using the
+    `structure`, `union`, `any`, the scalar type
+    keywords (`boolean`, `byte`, `short`,
+    `int`, `long`, `double`, `ubyte`,
+    `ushort`, `uint`, `ulong`, `float`,
+    `double` and `string`) and the corresponding arrays
+    `structure[]`, `union[]`, `any[]`, and
+    scalar arrays (e.g. `int[]`, `double[]]`).
+-   \<name\> - A user-provided label name.A programmer using the
     Normative Type will choose what goes in the \<\>.
 
-So, for example, *scalar\_t*(#scalar_t) is non-terminal as it
-stands for a choice of pvData type and [[time\_t]{.nterm}](#time_t) is
+So, for example, [*scalar\_t*](#scalar_t) is non-terminal as it
+stands for a choice of pvData type and [*time\_t*](#time_t) is
 non-terminal because it stands for a particular structure. On the other
-hand, in the definition of *time\_t*, [long]{.term} and
-[secondsPastEpoch]{.term} are a keyword and a label respectively, and so
-are terminal, and the columns of *NTTable*(#nttable),
-[colname]{.user}, are user-provided labels.
+hand, in the definition of *time\_t*, `long` and
+`secondsPastEpoch` are a keyword and a label respectively, and so
+are terminal, and the columns of [*NTTable*](#nttable),
+\<colname\>, are user-provided labels.
 
 In this section \<\> will also be used for describing patterns of
 definitions or meta rules such as production rules of the grammar to
