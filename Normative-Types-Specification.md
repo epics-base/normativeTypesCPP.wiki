@@ -159,9 +159,9 @@ Introduction
 The Normative Types described in this document are a set of software
 designs for high-level [composite data
 types](http://en.wikipedia.org/wiki/Data_type#Composite_types) suitable
-for the application-level data exchange between EPICS V4 network
-endpoints. In particular, they are intended for use in online scientific
-data services. The intention is that where the endpoints in an EPICS V4
+for the application-level data exchange between EPICS network
+endpoints using the pvAccess protocol. In particular, they are intended for use in online scientific
+data services. The intention is that where the endpoints in an EPICS
 network use only Normative Types, each peer in the network should be
 able to understand all the data transmitted to it, at least
 syntactically, and be able to take processing steps appropriate to that
@@ -175,7 +175,7 @@ document, as opposed to implemented software; and that conformance to
 these semantics is a necessary condition for interoperability of using
 systems.
 
-The EPICS version 4 module pvData [bib:pvdata](#bib:pvdata){.bib}
+The EPICS 7 module [pvData](https://github.com/epics-base/pvDataCPP) [bib:pvdata](#bib:pvdata)
 supplies a typing mechanism and object management API for efficiently
 defining, creating, accessing and updating memory resident structured
 data. EPICS V4 module pvAccess [bib:pvaccess](#bib:pvaccess){.bib}
