@@ -64,7 +64,7 @@ are given.
 The linguistic conventions used in the document have been overhauled.
 
 See [Appendix
-A](#appendix_a:_possible_future_additions_to_this_specification) for
+A](#appendix-a:-possible-future-additions-to-this-specification) for
 items that may be added to future revisions of this specification.
 
 This version is an Editors Draft towards the First Public Working Draft.
@@ -93,7 +93,7 @@ Table of Contents
 1.  [Linguistic conventions used in this
     document](#linguistic-conventions-used-in-this-document)
 
-[Normative Type Fields](#normative_type_fields)
+[Normative Type Fields](#normative-type-fields)
 
 1.  [Simple Normative Type fields - scalar and scalar array
     types](#simple-normative-type-fields-\--scalar-and-scalar-array-types)
@@ -230,7 +230,7 @@ interface](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documenta
 [bib:pvdata](#bib:pvdata).
 
 See the [Normative Type instance
-self-identification](#normative_type_instance_self-identification)
+self-identification](#normative-type-instance-self-\-identification)
 section below for more on how to examine a given pvData instance to see
 which fields it includes. That section also includes how to mark a
 pvData instance as a Normative Type, and how to look for that mark.
@@ -427,7 +427,7 @@ where:
 
 [ntfieldChoice]{.user}
 :   Terminal or non-terminal terms, possibly separated by \|, from the
-    valid [Normative Type Fields](#normative_type_fields) as defined
+    valid [Normative Type Fields](#normative-type-fields) as defined
     below.
 
 [fieldName]{.user}
@@ -486,8 +486,8 @@ Note that of all the Normative Type fields only [scalar\_t]{.nterm} and
 scalar or scalar array value of a fixed type. All the others are
 represented by a complex type, i.e. a structure or union or arrays of
 structures or unions (see [Structured Normative Type
-fields](#structured_normative_type_fields) and [Union Normative Type
-fields](#union_normative_type_fields) below).
+fields](#structured-normative-type-fields) and [Union Normative Type
+fields](#union-normative-type-fields) below).
 
 #### scalar\_t
 
@@ -544,7 +544,7 @@ or
 
 #### enum\_t
 
-An [enum\_t]{.nterm} describes an enumeration. The field is a structure
+An *enum\_t* describes an enumeration. The field is a structure
 describing a value drawn from a given set of valid values also given. It
 is implemented as a pvData Field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
@@ -568,7 +568,7 @@ choices
 
 #### enum\_t\[\]
 
-An [enum\_t\[\]]{.nterm} describes an array of enumerations. The field
+An *enum\_t\[\]* describes an array of enumerations. The field
 is an array of structures each describing a value drawn from a given set
 of valid values also given in each. It is implemented as a pvData field
 of type
@@ -765,10 +765,10 @@ Code that checks for alarms should use code similar to the following:
         raiseAlarm(0,val,0,"");
 
 **NOTE:** The current pvData implementations have a structure named
-**valueAlarm\_t** instead of **alarmLimit\_t**. [valueAlarm\_t]{.nterm}
-is similar to [alarmLimit\_t]{.nterm}, except that the former\'s alarm
-limit fields ([lowAlarmLimit]{.term}, [lowWarningLimit]{.term},
-[highWarningLimit]{.term} and [highAlarmLimit]{.term}) can be any
+**valueAlarm\_t** instead of **alarmLimit\_t**. *valueAlarm\_t*
+is similar to *alarmLimit\_t*, except that the former\'s alarm
+limit fields (`lowAlarmLimit`, `lowWarningLimit`,
+`highWarningLimit` and `highAlarmLimit`) can be any
 integer or floating point scalar type (the same type for all the limit
 fields in each case), rather than only double. There is also a separate
 form for alarm limits for boolean values. [alarmLimit\_t]{.nterm} is
