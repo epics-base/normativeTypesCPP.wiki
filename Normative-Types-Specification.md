@@ -809,8 +809,11 @@ of type ID \"display\_t\" with the following form:
         double limitLow
         double limitHigh
         string description
-        string format
         string units
+        int precision
+        enum_t form(3)
+            int index
+            string[] choices ["Default", "String", "Binary", "Decimal", "Hex", "Exponential", "Engineering"]
 
 where:
 
@@ -825,11 +828,11 @@ limitHigh
 description
 :   A textual summary of the variable that the value quantifies.
 
-format
-:   A format for converting the value field to a string [Needs work:
-    What is display.format? What\'s it for and what are examples? If
-    it\'s a sprintf pattern, which syntax must it conform to - C or
-    Java?]{.ed}
+precision
+:   Number of decimal points that are displayed when formatting a floating point number. This corresponds to the PREC field in EPICS database records with floating point values (e.g., ai, ao, calc, calcout record types.)
+
+form
+:   An enumeration to specify formatting a value to be displayed. By default, a floating point number is formatted with the number of decimal points defined in the precision field. Formatting of an EPICS database record value can be configured by including eg. info(Q:form, "Hex") in record definition.
 
 units
 :   The units for the value field.
