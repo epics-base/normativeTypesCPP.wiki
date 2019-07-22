@@ -1198,7 +1198,7 @@ General Normative Types
 
 The General Normative Types are for encapsulating data of any kind of
 application or use case. Compare to [Specific Normative
-Types](#specific_normative_types), defined later in this document, which
+Types](#specific-normative-types), defined later in this document, which
 are oriented to particular use cases.
 
 ### NTScalar
@@ -1572,7 +1572,7 @@ value
 tags
 :   Additional tags that an attribute can carry.
 
-Specific Normative Types {#specific_normative_types}
+Specific Normative Types
 ------------------------
 
 The \"Specific Normative Types\" below are types oriented towards
