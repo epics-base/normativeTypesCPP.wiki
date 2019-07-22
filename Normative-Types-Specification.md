@@ -891,7 +891,7 @@ of type
 each element of which is a structure of the form *control\_t*
 above.
 
-### Union Normative Type fields {#union_normative_type_fields}
+### Union Normative Type fields
 
 This subsection defines those fields of a Normative Type structure
 definition that are unions or arrays of unions.
@@ -1163,7 +1163,7 @@ namespace that extends this one through an XML Schema out of band. In
 that case, the type name part would identify a type in that other
 namespace, though it may extend a type in this namespace.
 
-### Standard optional metadata fields {#standard_optional_metadata_fields}
+### Standard optional metadata fields
 
 All of the Normative Types defined below, optionally include a
 descriptor, alarm and timestamp. There is no required interpretation of
