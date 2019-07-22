@@ -1013,7 +1013,7 @@ for their pvData type ID), is the following:
 The normative list of the Normative Type Identifiers corresponding to
 [this draft](#thisversion) of the EPICS V4 Normative Types specification
 document (this document), is given in [Appendix
-B](#normative_ntype_list)
+B](#normative-ntype-list)
 
 As an example, one of the simplest Normative Types is
 [NTScalar](#ntscalar). It has formal Type Name \"NTScalar\". Therefore,
@@ -1524,8 +1524,8 @@ headings are given in field `labels`. Each /<colname/>
 scalar array field of `value` contains the data for the column
 corresponding to the same indexed element of the `labels` field.
 Agents SHOULD use the elements of `labels` as the column
-headings. [There is no normative requirement that the field names of
-`value` match the strings in `labels`]{.nonnorm}.
+headings. *There is no normative requirement that the field names of
+`value` match the strings in `labels`*.
 
 Note that the above description is given in terms of a table and its
 columns, but there is nothing specifically columnar about how this data
@@ -1577,7 +1577,7 @@ Specific Normative Types
 
 The \"Specific Normative Types\" below are types oriented towards
 application-level scientific and engineering use cases. Compare to
-[General Normative Types](#general_normative_types) defined above. The
+[General Normative Types](#general-normative-types) defined above. The
 currently defined types are each described in a section below.
 
 Unless otherwise stated:
