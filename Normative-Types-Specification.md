@@ -316,7 +316,7 @@ The following EBNF symbols are also used:
     this list of alternatives.
 -   \[\] - optional items are enclosed between square brackets \[ and
     \]; the item can either be included or discarded. Note, optional
-    fields of structures are marked as such by the use of [:opt]{.term}
+    fields of structures are marked as such by the use of `:opt`
     instead of square brackets.
 -   { } - a sequence of occurrences of the item or items in the braces.
     The number of occurrences follows. 0+ means 0 or more. 1+ means 1 or
@@ -334,7 +334,7 @@ The following production rules are employed:
 4.  Include or discard items between square brackets (\[ and \]). Note
     this excludes a pair of square brackets (\[\]) used to signify an
     array.
-5.  Include or discard fields marked [:opt]{.term}.
+5.  Include or discard fields marked `:opt`.
 6.  For items between braces ({ and }) replace with an appropriate
     number of occurrences of the item. For a sequence of pvData fields a
     line-end (EOL) is implied after each one.
@@ -353,7 +353,7 @@ Suppose a non-terminal term has a definition of the form
 
 where:
 
-\<[non-terminal]{.nterm}\>
+\<*non-terminal*\>
 :   The non-terminal term being defined.
 
 [fieldName]{.user}
@@ -373,7 +373,7 @@ The result of the any substitution is suitably indented to preserve the
 logic of the pvData meta language.
 
 Thus the structure derived from the definition of
-[[NTEnum]{.nterm}](#ntenum) below, with all optional fields present, is
+[*NTEnum*](#ntenum) below, with all optional fields present, is
 
     structure
         structure  value
@@ -389,8 +389,8 @@ Thus the structure derived from the definition of
             int      status
             string   message
 
-The same rule also applies with [union]{.term} in place of
-[structure]{.term}.
+The same rule also applies with `union` in place of
+`structure`.
 
 The grammar for a Normative Type definition follows the pattern below.
 That is, a Normative Type is defined as a structure composed of fields.
@@ -481,8 +481,8 @@ although some examples may have fields of other types.
 
 ### Simple Normative Type fields - scalar and scalar array types
 
-Note that of all the Normative Type fields only [scalar\_t]{.nterm} and
-[scalar\_t\[\]]{.nterm} are of simple type, that is, having a single
+Note that of all the Normative Type fields only *scalar\_t* and
+*scalar\_t\[\]* are of simple type, that is, having a single
 scalar or scalar array value of a fixed type. All the others are
 represented by a complex type, i.e. a structure or union or arrays of
 structures or unions (see [Structured Normative Type
@@ -573,12 +573,12 @@ is an array of structures each describing a value drawn from a given set
 of valid values also given in each. It is implemented as a pvData field
 of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [enum\_t]{.nterm}
+each element of which is a structure of the form *enum\_t*
 above.
 
 #### time\_t
 
-A [time\_t]{.nterm} describes a defined point in time. The field is a
+A *time\_t]* describes a defined point in time. The field is a
 structure describing a time relative to midnight on January 1st, 1970
 UTC. It is implemented as a pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
@@ -597,36 +597,36 @@ secondsPastEpoch
 :   Seconds since Jan 1, 1970 00:00:00 UTC.
 
 nanoseconds
-:   Nanoseconds relative to the [secondsPastEpoch]{.term} field.
+:   Nanoseconds relative to the `secondsPastEpoch` field.
 
 userTag
 :   An integer value whose interpretation is deliberately undefined and
     therefore MAY be used by EPICS V4 agents in a user defined way.
 
 Interpretation: The point in time being identified by a
-[time\_t]{.nterm}, is given by Jan 1, 1970 00:00:00 UTC plus some
-nanoseconds given by its [secondsPastEpoch]{.term} times 10^9^ plus its
-[nanoseconds]{.term}.
+*time\_t*, is given by Jan 1, 1970 00:00:00 UTC plus some
+nanoseconds given by its `secondsPastEpoch` times 10^9^ plus its
+`nanoseconds`.
 
 #### time\_t\[\]
 
-A [time\_t\[\]]{.nterm} describes an array of points in time. The field
+A *time\_t\[\]* describes an array of points in time. The field
 is an array of structures each describing a time relative to January
 1st, 1970 UTC. It is implemented as a pvData field of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [time\_t]{.nterm}
+each element of which is a structure of the form *time\_t*
 above.
 
 #### alarm\_t
 
-An [alarm\_t]{.nterm} describes a diagnostic of the value of a control
+An *alarm\_t* describes a diagnostic of the value of a control
 system process variable. It indicates essentially whether the associated
 value is good or bad, and whether agent systems should alert people to
 the status of the process.
 
 Processes in EPICS V3 and V4 IOCs include extensive support for
 evaluating alarm conditions. The definition of the fields in an
-[alarm]{.term} are given in [bib:epicsrecref](#bib:epicsrecref).
+`alarm` are given in [bib:epicsrecref](#bib:epicsrecref).
 The field is a structure describing an alarm. It is implemented as a
 pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
@@ -642,13 +642,13 @@ of type ID \"alarm\_t\" with the following form:
 where:
 
 severity
-:   severity is defined as an int (not an [enum\_t]{.nterm}), but MUST
+:   severity is defined as an int (not an *enum\_t*), but MUST
     be functionally interpreted as the enumeration {noAlarm, minorAlarm,
     majorAlarm, invalidAlarm, undefinedAlarm } indexed from noAlarm=0
     [bib:epicsrecref](#bib:epicsrecref).
 
 status
-:   status is defined as an int (not an [enum\_t]{.nterm}), but MUST be
+:   status is defined as an int (not an *enum\_t*), but MUST be
     functionally interpreted as the enumeration {noStatus, deviceStatus,
     driverStatus, recordStatus, dbStatus, confStatus, undefinedStatus,
     clientStatus } indexed from noStatus=0
@@ -662,21 +662,21 @@ the EPICS Reference Manual [bib:epicsrecref](#bib:epicsrecref).
 
 #### alarm\_t\[\]
 
-An [alarm\_t\[\]]{.nterm} is an array of alarm conditions. The field is
+An *alarm\_t\[\]* is an array of alarm conditions. The field is
 an array of structures each describing an alarm condition. It is
 implemented as a pvData field of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [alarm\_t]{.nterm}
+each element of which is a structure of the form *alarm\_t*
 above.
 
 #### alarmLimit\_t
 
-An [alarmLimit\_t]{.nterm} is a structure that gives the numeric
+An *alarmLimit\_t* is a structure that gives the numeric
 intervals to be used for the high and low limit ranges of an associated
 value field. The specific value to which the alarmLimit refers, is not
 specified in the alarmLimit structure. It is usually a value field of
 type double that appears in the same structure as the alarmLimit.
-[alarmLimit\_t]{.nterm} is implemented as a pvData field of type
+*alarmLimit\_t* is implemented as a pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
 of type ID \"alarmLimit\_t\" with the following form:
 
@@ -771,34 +771,34 @@ limit fields (`lowAlarmLimit`, `lowWarningLimit`,
 `highWarningLimit` and `highAlarmLimit`) can be any
 integer or floating point scalar type (the same type for all the limit
 fields in each case), rather than only double. There is also a separate
-form for alarm limits for boolean values. [alarmLimit\_t]{.nterm} is
-identical to the [valueAlarm\_t]{.nterm} for type double, except that
-the type ID of [valueAlarm\_t]{.nterm} is \"valueAlarm\_t\"). Normative
+form for alarm limits for boolean values. *alarmLimit\_t* is
+identical to the *valueAlarm\_t* for type double, except that
+the type ID of *valueAlarm\_t* is \"valueAlarm\_t\"). Normative
 types only defines alarmLimit since this is what clients like plot tools
 use.
 
 #### alarmLimit\_t\[\]
 
-An [alarmLimit\_t\[\]]{.nterm} is an array of alarm limit conditions.
+An *alarmLimit\_t\[\]* is an array of alarm limit conditions.
 The field is an array of structures each describing an alarm limit. It
 is implemented as a pvData field of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [alarmLimit\_t]{.nterm}
+each element of which is a structure of the form *alarmLimit\_t*
 above.
 
 #### display\_t
 
-A [display\_t]{.nterm} is a structure that describes some typical
+A *display\_t* is a structure that describes some typical
 attributes of a numerical value that are of interest when displaying the
-value on a computer screen or similar medium. The [units]{.term} field
+value on a computer screen or similar medium. The `units` field
 SHOULD contain a string representation of the physical units for the
-value, if any. The [description]{.term} field SHOULD contain a short
+value, if any. The `description` field SHOULD contain a short
 (one-line) description of what the value represents, such as can be used
-as a label in a display. The fields [limitLow]{.term} and
-[limitHigh]{.term} represent the range in between which the value should
+as a label in a display. The fields `limitLow` and
+`limitHigh` represent the range in between which the value should
 be presented as adjustable.
 
-The field is a structure describing a [display\_t]{.nterm}. It is
+The field is a structure describing a *display\_t*. It is
 implemented as a pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
 of type ID \"display\_t\" with the following form:
@@ -834,31 +834,31 @@ format
 units
 :   The units for the value field.
 
-Where an [display\_t]{.nterm} structure instance is present in a
+Where an *display\_t* structure instance is present in a
 Normative Type structure, it MUST be interpreted as referring to that
 Normative Type\'s field named \"value\". Therefore it is only used in
 Normative Types that have a single numeric \"value\" field.
 
 #### display\_t\[\]
 
-A [display\_t\[\]]{.nterm} is an array of [display\_t]{.nterm}. The
+A *display\_t\[\]* is an array of *display\_t*. The
 field is an array of structures each describing the display media
 oriented metadata of some corresponding process variable value, as
-described by [display\_t]{.nterm} above. It is implemented as a pvData
+described by *display\_t* above. It is implemented as a pvData
 field of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [display\_t]{.nterm}
+each element of which is a structure of the form *display\_t*
 above.
 
 #### control\_t
 
-A [control\_t]{.nterm} is a structure that describes a range, given by
+A *control\_t* is a structure that describes a range, given by
 the interval (limitLow,limitHigh), within which it is expected some
 control software or hardware shall bind the control PV to which this
 Normative Type instance\'s value field refers as well as a minimum step
 change of the control PV.
 
-The field is a structure describing a [control\_t]{.nterm}. It is
+The field is a structure describing a *control\_t*. It is
 implemented as a pvData field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
 of type ID \"control\_t\" with the following form:
@@ -883,12 +883,12 @@ minStep
 
 #### control\_t\[\]
 
-A [control\_t\[\]]{.nterm} is an array of [control\_t]{.nterm}. The
+A *control\_t\[\]* is an array of *control\_t*. The
 field is an array of structures each describing the setpoint range
 interval of some process variable. It is implemented as a pvData field
 of type
 [\"structureArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure_array),
-each element of which is a structure of the form [control\_t]{.nterm}
+each element of which is a structure of the form *control\_t*
 above.
 
 ### Union Normative Type fields {#union_normative_type_fields}
@@ -903,7 +903,7 @@ or
 [\"unionArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union_array).
 
 The union Normative Type fields consist of the variant union
-[any]{.term} and variant union array [any\[\]]{.term} as well as a
+`any` and variant union array `any\[\]` as well as a
 number of non-terminal terms:
 
 #### any
@@ -914,13 +914,13 @@ pvData field type
 
 #### any\[\]
 
-This is a field that is an array of [any]{.term}, implemented using the
+This is a field that is an array of `any`, implemented using the
 pvData field type
 [\"unionArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union_array).
 
 #### ntunion\_t
 
-[ntunion\_t]{.nterm} stands for any regular union of ntfields and is
+*ntunion\_t* stands for any regular union of ntfields and is
 implemented using the pvData field type
 [\"union\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union):
 
@@ -931,16 +931,16 @@ implemented using the pvData field type
 
 #### ntunion\_t\[\]
 
-An [ntunion\_t\[\]]{.nterm} stands for an array of unions, where the
+An *ntunion\_t\[\]* stands for an array of unions, where the
 union is any regular union of 1 or more ntfields. It is implemented as a
 pvData field of type
 [\"unionArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union_array)
 each element of which is a union (the same one in each case) of the form
-[ntunion\_t]{.nterm} above.
+*ntunion\_t* above.
 
 #### union\_t
 
-[union\_t]{.nterm} stands for any regular union of pvData fields and is
+*union\_t* stands for any regular union of pvData fields and is
 implemented using the pvData field of type
 [\"union\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union):
 
@@ -951,21 +951,21 @@ implemented using the pvData field of type
 
 where:
 
-[pvDataField]{.nterm}
+*pvDataField*
 :   Stands for any pvData field.
 
 #### union\_t\[\]
 
-A [union\_t\[\]]{.nterm} stands for an array of unions, where the union
+A *union\_t\[\]* stands for an array of unions, where the union
 is any regular union of 1 or more pvData fields. It is implemented as a
 pvData field of type
 [\"unionArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union_array)
 each element of which is a union (the same one in each case) of the form
-[union\_t]{.nterm} above.
+*union\_t* above.
 
 #### anyunion\_t
 
-[anyunion\_t]{.nterm} stands for a variant union or any regular union of
+*anyunion\_t* stands for a variant union or any regular union of
 pvData fields and is implemented using the pvData field type
 [\"union\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union):
 
@@ -975,13 +975,13 @@ pvData fields and is implemented using the pvData field type
 
 #### anyunion\_t\[\]
 
-An [anyunion\_t\[\]]{.nterm} stands for a variant union array or a
+An *anyunion\_t\[\]* stands for a variant union array or a
 regular union array of any type an array of unions, where the union is
 any regular union of 1 or more pvData fields. It is implemented as a
 pvData field of type
 [\"unionArray\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union_array)
 each element of which is a union (the same one in each case) of the form
-[anyunion\_t]{.nterm} above:
+*anyunion\_t* above:
 
     anyunion_t[]:=
 
@@ -1285,34 +1285,34 @@ where:
 
 value
 :   The numerical data comprising the matrix. The value is given as a
-    single array of doubles. When [value]{.term} holds the data of a
+    single array of doubles. When `value` holds the data of a
     matrix, rather than a vector, then the data MUST be laid out in
     \"row major order\"; that is, all the elements of the first row,
     then all the elements of the second row, and so on. For instance,
     where NTMatrix represented a 6x6 matrix, element (1,2) of the matrix
-    would be in the 2nd element of [value]{.term}, and element (3,4)
+    would be in the 2nd element of `value`, and element (3,4)
     would be in the 16th element.
 
 dim
-:   [dim]{.term} indicates the dimensions of the matrix. If [dim]{.term}
-    is not present, [value]{.term} MUST be interpreted as a vector, of
-    length equal to the number of elements of [value]{.term}. If
-    [dim]{.term} is present, then it must have 1 or 2 elements; its one
+:   `dim` indicates the dimensions of the matrix. If `dim`
+    is not present, `value` MUST be interpreted as a vector, of
+    length equal to the number of elements of `value`. If
+    `dim` is present, then it must have 1 or 2 elements; its one
     element value or both elements values MUST be \> 0, and the number
-    of elements in [value]{.term} MUST be equal to the product of the
-    elements of [dim]{.term}. If [dim]{.term} is present and contains a
+    of elements in `value` MUST be equal to the product of the
+    elements of `dim`. If `dim` is present and contains a
     single element, then the NTMatrix MUST be interpreted as describing
-    a vector. A [dim]{.term} of 2 elements describes a matrix, where the
-    first element of [dim]{.term} gives the number of rows, and the
-    second element of [dim]{.term} gives the number columns. If
-    [dim]{.term} is present and contains 2 elements, of which the first
+    a vector. A `dim]` of 2 elements describes a matrix, where the
+    first element of `dim` gives the number of rows, and the
+    second element of `dim` gives the number columns. If
+    `dim` is present and contains 2 elements, of which the first
     is unity, and the second is not (therefore is \>1) then the NTMatrix
-    MUST be interpreted as describing a row vector. If [dim]{.term} is
+    MUST be interpreted as describing a row vector. If `dim` is
     present as contains 2 elements, of which the second is unity, and
     the first is not (therefore is \>1) then the NTMatrix MUST be
     interpreted as describing a column vector.
 
-User agents that print or otherwise render an NTMarix SHOULD print row
+User agents that print or otherwise render an NTMatrix SHOULD print row
 vector, column vector, and non-vector matrices appropriately.
 
 ### NTURI
@@ -1460,16 +1460,16 @@ from a number of classes for one student.
 where:
 
 name
-:   The keys associated with the [value]{.term} field. Each element of
-    [name]{.term} identifies the same indexed element of the
-    [value]{.term} field, using a string label.
+:   The keys associated with the 'value` field. Each element of
+    `name` identifies the same indexed element of the
+    `value` field, using a string label.
 
 value
 :   The data values, each element of which is associated with the
-    correspondingly indexed element of the [name]{.term} field.
+    correspondingly indexed element of the `name` field.
 
 Each name (or \"key\") in the array of names, MUST be interpreted as
-being associated with its same indexed element of the [value]{.term}
+being associated with its same indexed element of the `value`
 array.
 
 ### NTTable
@@ -1481,8 +1481,8 @@ An NTTable is made up of a number of arrays. Each array can be thought
 of as a column. Each array MUST be of a scalar type and all the arrays
 MUST be of the same length. Each array may be of a different scalar
 type. The set of the *i*th array members of all the columns make up one
-row, or n-tuple. The number of elements of [labels]{.term} MUST be equal
-to the number of fields of [value]{.term}.
+row, or n-tuple. The number of elements of `labels` MUST be equal
+to the number of fields of `value`.
 
 Use case examples: a table of the Twiss parameters of all the lattice
 elements in an accelerator section. Another example, where the columns
@@ -1505,12 +1505,12 @@ recoded JDBC or ODBC ResultSet - see the
 where:
 
 labels
-:   The table column headings are given by the [labels]{.term} field.
+:   The table column headings are given by the `labels` field.
     Each column heading given as one element of the array of strings.
 
 value
 :   The data of the table are encoded in a structure named
-    [value]{.term}. The columnar data field is named \"value\" (rather
+    `value`. The columnar data field is named \"value\" (rather
     than, for instance, \"columndata\") so that the primary field of the
     type is named the same for all Normative Types. That helps general
     purpose clients identify the primary field of any Normative Type
@@ -1519,27 +1519,27 @@ value
 #### Interpretation
 
 An NTTable instance represents a table of data. The column data is given
-in scalar arrays in the structure field [value]{.term}, and the column
-headings are given in field [labels]{.term}. Each [colname]{.user}
-scalar array field of [value]{.term} contains the data for the column
-corresponding to the same indexed element of the [labels]{.term} field.
-Agents SHOULD use the elements of [labels]{.term} as the column
+in scalar arrays in the structure field `value`, and the column
+headings are given in field `labels`. Each [colname]{.user}
+scalar array field of `value` contains the data for the column
+corresponding to the same indexed element of the `labels` field.
+Agents SHOULD use the elements of `labels` as the column
 headings. [There is no normative requirement that the field names of
-[value]{.term} match the strings in [labels]{.term}]{.nonnorm}.
+`value` match the strings in `labels`]{.nonnorm}.
 
 Note that the above description is given in terms of a table and its
 columns, but there is nothing specifically columnar about how this data
 may be rendered. A user may choose to print the fields row wise if, for
-instance, if there are many fields in [value]{.term}, but each has only
+instance, if there are many fields in `value`, but each has only
 length 1 or 2. For example, if one wanted to give all the scalar data
 related to one device, then one might use an NTTable rendered in such a
 way.
 
 #### Validation
 
-The number of [scalar\_t\[\]]{.nterm} fields in the value structure, and
-the length of [labels]{.term} MUST be the same. All
-[scalar\_t\[\]]{.nterm} fields in the [value]{.term} structure MUST have
+The number of *scalar\_t\[\]* fields in the value structure, and
+the length of `labels` MUST be the same. All
+*scalar\_t\[\]* fields in the `value` structure MUST have
 the same length, which is the number of \"rows\" in the table.
 
 ### NTAttribute
@@ -1616,12 +1616,12 @@ channelName
 
 alarm
 :   The alarm associated with the NTMultiChannel itself.
-    [severity]{.term}, [status]{.term}, and [message]{.term} show the
+    `severity`, `status`, and `message` show the
     alarm for each channel.
 
 timeStamp
 :   The timestamp associated with the NTMultiChannel itself.
-    [secondsPastEpoch]{.term}, [nanoseconds]{.term} and [userTag]{.term}
+    `secondsPastEpoch`, `nanoseconds` and `userTag`
     show the timestamp for each channel.
 
 severity
@@ -1634,15 +1634,15 @@ message
 :   The alarm message associated with each channel.
 
 secondsPastEpoch
-:   The [secondsPastEpoch]{.term} field of the timestamp associated with
+:   The `secondsPastEpoch` field of the timestamp associated with
     each channel.
 
 nanoseconds
-:   The [nanoseconds]{.term} field of the timestamp associated with each
+:   The `nanoseconds` field of the timestamp associated with each
     channel.
 
 userTag
-:   The [userTag]{.term} field of the timestamp associated with each
+:   The `userTag` field of the timestamp associated with each
     channel.
 
 ### NTNDArray
@@ -1672,8 +1672,8 @@ The definition of NTNDArray in full is:
         time_t        timeStamp   :opt
         display_t     display     :opt
 
-The meaning of the above fields, the definition of [value\_t]{.nterm}
-and of [dimension\_t]{.nterm} and the additional requirements for
+The meaning of the above fields, the definition of *value\_t*
+and of *dimension\_t* and the additional requirements for
 NDAttribute are described below. To simplify this the NTNDArray can be
 regarded as being composed of the following parts:
 
@@ -1691,7 +1691,7 @@ Each of these will be discussed separately.
 
 #### Image data and codec
 
-The [Image data and codec]{.nterm} parts of an NTNDArray are composed of
+The *Image data and codec* parts of an NTNDArray are composed of
 the following fields:
 
         value_t value // Image data  
@@ -1707,7 +1707,7 @@ codec
 :   Information on the how the data in value encodes the N-dimensional
     array.
 
-A [value\_t]{.nterm} is implemented as a pvData Field of type
+A *value\_t* is implemented as a pvData Field of type
 [\"union\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_union)
 with the following form:
 
@@ -1726,7 +1726,7 @@ with the following form:
         float[]   floatValue
         double[]  doubleValue
 
-A [codec\_t]{.nterm} is implemented as a pvData Field of type
+A *codec\_t* is implemented as a pvData Field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
 of type ID \"codec\_t\" with the following form:
 
@@ -1744,58 +1744,58 @@ name
 parameters
 :   Any additional information required to interpret the data.
 
-The [value]{.term} field stores a scalar array of one of the scalar
-types permitted by the definition of [value]{.term} above whose value
+The `value` field stores a scalar array of one of the scalar
+types permitted by the definition of `value` above whose value
 MUST represent an N-dimensional scalar array of one of the permitted
-scalar types whose dimensions are given by the [dimension]{.term} field
+scalar types whose dimensions are given by the `dimension` field
 (see below). Note that the scalar type of the array stored in
-[value]{.term} MAY be different from that of the array it represents.
+`value` MAY be different from that of the array it represents.
 
-The [codec]{.term} field is a structure which describes how the
+The `codec` field is a structure which describes how the
 N-dimensional scalar array is represented by the value of the scalar
-array stored in the [value]{.term} field.
+array stored in the `value` field.
 
-The [name]{.term} field of the [codec]{.term} field
-([codec.name]{.term}) is a string which identifies the scheme by which
-the data in [value]{.term} is encoded, such as an algorithm used to
+The `name` field of the `codec` field
+(`codec.name`) is a string which identifies the scheme by which
+the data in `value` is encoded, such as an algorithm used to
 compress the data. If it is not the empty string, the value of the
-[codec.name]{.term} field SHOULD be namespace qualified.
+`codec.name` field SHOULD be namespace qualified.
 
-The [parameters]{.term} field of the [codec]{.term} field
-([codec.parameters]{.term}) is a field which contains any additional
-information required to interpret the data in [value]{.term}. The format
-and meaning of [codec.parameters]{.term} is
-[codec.name]{.term}-dependent.
+The `parameters` field of the `codec` field
+(`codec.parameters`) is a field which contains any additional
+information required to interpret the data in `value`. The format
+and meaning of `codec.parameters` is
+`codec.name`-dependent.
 
-When the value of the [codec.name]{.term} field is the empty string the
-data in [value]{.term} MUST represent an N-dimensional array of the same
-scalar type as the scalar array stored in [value]{.term} whose
-dimensions are given by the [dimension]{.term} field. The elements of
-the array stored in [value]{.term} MUST be the elements of the
+When the value of the `codec.name` field is the empty string the
+data in `value` MUST represent an N-dimensional array of the same
+scalar type as the scalar array stored in `value` whose
+dimensions are given by the `dimension` field. The elements of
+the array stored in `value` MUST be the elements of the
 N-dimensional array laid out in row major order. In this case the length
-of the [value]{.term} array SHOULD equal the product of the dimensions
+of the `value` array SHOULD equal the product of the dimensions
 and MUST be greater than or equal to it.
 
-When the [codec.name]{.term} field value is not the empty string the
-interpretation of the data in the [value]{.term} field is dependent on
-the [codec]{.term} field. Any requirements on the type or length of the
-array stored in the [value]{.term} field are [codec]{.term}-dependent.
+When the `codec.name` field value is not the empty string the
+interpretation of the data in the `value` field is dependent on
+the `codec` field. Any requirements on the type or length of the
+array stored in the `value` field are `codec`-dependent.
 
 Any endianness information associated with a compression algorithm or
-other encoding SHOULD be encoded via the [codec]{.term} field, either
-through the [codec.name]{.term} or [codec.parameters]{.term} fields.
+other encoding SHOULD be encoded via the `codec` field, either
+through the `codec.name` or `codec.parameters` fields.
 
 Similarly any information required to determine the scalar type of the
-N-dimensional array when the value of [codec.name]{.term} field is
-non-empty SHOULD also be encoded in the [codec]{.term} field.
+N-dimensional array when the value of `codec.name` field is
+non-empty SHOULD also be encoded in the `codec` field.
 
-Except for the above requirements, the meaning of the [codec]{.term}
-field, beyond the case of the empty [codec.name]{.term} string, is not
+Except for the above requirements, the meaning of the `codec`
+field, beyond the case of the empty `codec.name` string, is not
 currently specified.
 
 #### Data sizes
 
-The [Data sizes]{.nterm} part of an NTNDArray is composed of the
+The *Data sizes]* part of an NTNDArray is composed of the
 following fields:
 
         long compressedSize
@@ -1811,27 +1811,27 @@ uncompressedSize
 :   The size of the data in bytes before any compression or other
     encoding.
 
-The value of the [compressedSize]{.term} field MUST be equal to the
+The value of the `compressedSize` field MUST be equal to the
 product of the length of the scalar array field stored in the
-[value]{.term} field and the size of the scalar type in bytes (i.e. 1,
+`value` field and the size of the scalar type in bytes (i.e. 1,
 2, 4 or 8 for signed or unsigned byte, short, int or long respectively,
 1 for boolean, 4 for float and 8 for double).
 
-The value of the [uncompressedSize]{.term} field MUST be equal to the
-product of the value of the [size]{.term} field of each element in the
-structure array [dimension]{.term} field (described below) and the size
+The value of the `uncompressedSize` field MUST be equal to the
+product of the value of the `size` field of each element in the
+structure array `dimension` field (described below) and the size
 in bytes of the scalar type of the scalar array represented by
-[value]{.term}. If the number of elements of the [dimension]{.term}
-field is 0 the value of the [uncompressedSize]{.term} MUST be 0.
+`value`. If the number of elements of the `dimension`
+field is 0 the value of the `uncompressedSize` MUST be 0.
 
 #### Dimensions
 
-The [Dimensions]{.nterm} part of an NTNDArray is composed of the
-[dimension]{.term} field
+The *Dimensions* part of an NTNDArray is composed of the
+`dimension` field
 
         dimension_t[] dimension
 
-A [dimension\_t]{.nterm} is implemented as a pvData Field of type
+A *dimension\_t* is implemented as a pvData Field of type
 [\"structure\"](http://epics-pvdata.sourceforge.net/docbuild/pvDataJava/tip/documentation/pvDataJava.html#metalang_structure)
 of type ID \"dimension\_t\" with the following form:
 
@@ -1865,22 +1865,22 @@ reverse
 :   The orientation (false=normal, true=reversed) in this dimension
     relative to the original data source source.
 
-The number of elements in the value of the [dimension]{.term} field MAY
+The number of elements in the value of the `dimension` field MAY
 be 0. A client SHOULD check for this case and take appropriate action.
 
 If an NTNDArray represents a subregion of a larger region of interest of
-an original image, its [offset]{.term}, [binning]{.term} and
-[reverse]{.term}field values SHOULD be relative to the original image
-and its [fullSize]{.term} field value SHOULD be the size of the
+an original image, its `offset`, `binning` and
+`reverse`field values SHOULD be relative to the original image
+and its `fullSize` field value SHOULD be the size of the
 original.
 
-[dimension\_t]{.nterm} is analogous to
+*dimension\_t* is analogous to
 [NDDimension\_t](http://cars9.uchicago.edu/software/epics/areaDetectorDoxygenHTML/struct_n_d_dimension.html)
 in areaDetector.
 
 #### Unique ID and data timestamp
 
-The [Unique ID and data timestamp]{.nterm} parts of an NTNDArray are
+The *Unique ID and data timestamp* parts of an NTNDArray are
 composed of the following fields:
 
         int     uniqueId
@@ -1895,20 +1895,20 @@ uniqueId
 dataTimeStamp
 :   Timestamp of the data.
 
-The value of [dataTimeStamp]{.term} MAY be different from that of the
-(optional) [timeStamp]{.term} field below.
+The value of `dataTimeStamp` MAY be different from that of the
+(optional) `timeStamp` field below.
 
-The [uniqueId]{.term} and [dataTimeStamp]{.term} fields of NTNDArray
+The `uniqueId` and `dataTimeStamp` fields of NTNDArray
 correspond to the uniqueId and timeStamp fields respectively of an
 NDArray.
 
 #### NTNDArray attributes
 
-The [Attributes]{.nterm} part of an NTNDArray is composed of the field:
+The *Attributes* part of an NTNDArray is composed of the field:
 
         NTAttribute[] attribute
 
-where [NTAttribute]{.nterm} is as defined by this standard, but is
+where *NTAttribute* is as defined by this standard, but is
 extended in this case as follows:
 
     NTAttribute :=
@@ -1937,37 +1937,37 @@ sourceType
 source
 :   The source string of this attribute.
 
-Note that the optional descriptor field of [NTAttribute]{.nterm} is
+Note that the optional descriptor field of *NTAttribute* is
 mandatory for attributes of an NTNDArray.
 
-[NTAttribute]{.nterm} here is extended by the addition of the
-[sourceType]{.term} and [source]{.term} fields. [source]{.term} is a
+*NTAttribute* here is extended by the addition of the
+`sourceType` and `source` fields. `source` is a
 string which gives the origin of the attribute according to the value of
-the integer [sourceType]{.term} field as follows:
+the integer `sourceType` field as follows:
 
--   For a [sourceType]{.term} of value [NDAttrSourceDriver]{.term} the
-    [source]{.term} string SHOULD be the empty string.
--   For a [sourceType]{.term} of value [NDAttrSourceParam]{.term} the
-    [source]{.term} string SHOULD be the name of the
+-   For a `sourceType` of value `NDAttrSourceDriver` the
+    `source` string SHOULD be the empty string.
+-   For a `sourceType` of value `NDAttrSourceParam` the
+    `source` string SHOULD be the name of the
     [asyn](http://www.aps.anl.gov/epics/modules/soft/asyn/) parameter
     from which the attribute value was obtained.
--   For a [sourceType]{.term} of value [NDAttrSourceEPICSPV]{.term} the
-    [source]{.term} string SHOULD be the name of the EPICS PV from which
+-   For a `sourceType` of value `NDAttrSourceEPICSPV` the
+    `source` string SHOULD be the name of the EPICS PV from which
     the attribute value was obtained.
--   For a [sourceType]{.term} of value [NDAttrSourceFunct]{.term} the
-    [source]{.term} string SHOULD be the name of the user function from
+-   For a `sourceType` of value `NDAttrSourceFunct` the
+    `source` string SHOULD be the name of the user function from
     which the attribute value was obtained.
 
-The extension of [NTAttribute]{.nterm} is analogous to
+The extension of *NTAttribute* is analogous to
 [NDAttribute](http://cars9.uchicago.edu/software/epics/areaDetectorDoxygenHTML/class_n_d_attribute.html)
-in areaDetector. The [name]{.term}, [descriptor]{.term},
-[sourceType]{.term} and [source]{.term} fields correspond to the pName,
+in areaDetector. The `name`, `descriptor`,
+`sourceType` and `source` fields correspond to the pName,
 pDescription, sourceType, pSource members of an NDAttribute
 respectively.
 
 The attributes themselves are not defined by this standard.
 
-For areaDetector applications the [attribute]{.term} field encodes the
+For areaDetector applications the `attribute` field encodes the
 linked list of NDAttributes in an NDArray.
 
 \[Note: areaDetector currently defines two integer attributes, colorMode
@@ -2011,11 +2011,11 @@ Other areaDetector attributes are user-defined.\]
 NTContinuum is the EPICS V4 Normative Type used to express a sequence of
 point values in time or frequency domain. Each point has N values
 (N\>=1) and an additional value which describes the index of the list.
-The additional value is carried in the [base]{.term} field. The
-[value]{.term} field carries the values which make up the point in index
+The additional value is carried in the `base` field. The
+`value` field carries the values which make up the point in index
 order.
 
-An additional [units]{.term} field gives a units string for the N values
+An additional `units` field gives a units string for the N values
 and the additional value.
 
     NTContinuum := 
@@ -2036,7 +2036,7 @@ And the following invariant must be preserved:
 
 len(units)-1 == Nvals
 
-For points (A~i~, B~i~, C~i~) for indices i = 1, 2, 3 the [value]{.term}
+For points (A~i~, B~i~, C~i~) for indices i = 1, 2, 3 the `value`
 array is:
 
 \[A~1~, B~1~, C~1~, A~2~, B~2~, C~2~, A~3~, B~3~, C~3~\]
@@ -2066,8 +2066,8 @@ One NTHistogram gives the information required to convey a histogram
 representation of some underlying observations. It does not convey the
 values of each of the observations themselves.
 
-The number of bins is given by the length of the [value]{.term} array.
-[ranges]{.term} indicates the low value and high value of each bin. The
+The number of bins is given by the length of the `value` array.
+`ranges` indicates the low value and high value of each bin. The
 range for *bin(i)* is given by *ranges(i)* to *ranges(i+1)*.
 Specifically, since we want end points of both the first bin and last
 bin included, all bin intervals except the last one, MUST be *right half
@@ -2081,8 +2081,8 @@ log scale), would be communicated using a range array of decades
 
 #### Validation
 
-The array length of [ranges]{.term} MUST be the array length of
-[value]{.term} + 1.
+The array length of `ranges` MUST be the array length of
+`value` + 1.
 
 ### NTAggregate
 
@@ -2133,9 +2133,9 @@ N
 
 dispersion
 :   The extent to which the observations are centered around the
-    [value]{.term}. For instance, if the [value]{.term} contains a mean,
+    `value`. For instance, if the `value` contains a mean,
     then the dispersion may be the variance or the standard deviation.
-    The [descriptor]{.term} should indicate which.
+    The `descriptor` should indicate which.
 
 first
 :   The value of the temporally first observation conveyed by this
@@ -2169,13 +2169,13 @@ observations MUST have been taken over the period of time specified. If
 first, last, max or min are given, they MUST refer to the actual values
 of the N observations being summarized.
 
-The [value]{.term} field value computed by server agents may be the
+The `value` field value computed by server agents may be the
 arithmetic mean of the observation data being summarized by this
 NTAggregate, but NTAggregate does not normatively define that. Other
 measures of mean (geometric, harmonic) may be assigned. Indeed other
 measures of central tendency may be used. The interpretation to give an
 instance of an NTAggregate SHOULD be conveyed in the
-[descriptor]{.term}.
+`descriptor`.
 
 Where dispersion is a measure of the standard deviation, which estimator
 of the standard deviation \[1/N or 1/(N-1)\] was used, is also not
@@ -2186,7 +2186,7 @@ Appendix A: Possible Future Additions to this Specification
 
 ### NTUnion
 
-[NTUnion]{.nterm} would be a Normative Type for interoperation of
+*NTUnion* would be a Normative Type for interoperation of
 essentially any data structure, plus description, alarm and timestamp
 fields.
 
@@ -2233,12 +2233,12 @@ channelName
 
 alarm
 :   The alarm associated with the NTScalarMultiChannel itself.
-    [severity]{.term}, [status]{.term}, and [message]{.term} show the
+    `severity`, `status`, and `message` show the
     alarm for each channel.
 
 timeStamp
 :   The timestamp associated with the NTScalarMultiChannel itself.
-    [secondsPastEpoch]{.term}, [nanoseconds]{.term} and [userTag]{.term}
+    `secondsPastEpoch`, `nanoseconds` and `userTag`
     show the timestamp for each channel.
 
 severity
@@ -2251,15 +2251,15 @@ message
 :   The alarm message associated with each channel.
 
 secondsPastEpoch
-:   The [secondsPastEpoch]{.term} field of the timestamp associated with
+:   The `secondsPastEpoch` field of the timestamp associated with
     each channel.
 
 nanoseconds
-:   The [nanoseconds]{.term} field of the timestamp associated with each
+:   The `nanoseconds` field of the timestamp associated with each
     channel.
 
 userTag
-:   The [userTag]{.term} field of the timestamp associated with each
+:   The `userTag` field of the timestamp associated with each
     channel.
 
 []{#normative_ntype_list}
