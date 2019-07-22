@@ -356,11 +356,11 @@ where:
 \<*non-terminal*\>
 :   The non-terminal term being defined.
 
-[fieldName]{.user}
+/<fieldName/>
 :   A choice of terminal or non-terminal terms describing a a list or 0
     or more pvData fields.
 
-Then for a label (a field name), [fieldName]{.user}, the terms
+Then for a label (a field name), /<fieldName/>, the terms
 
     <non-terminal> fieldName
 
@@ -406,14 +406,14 @@ where:
 \<*NormativeType*\>
 :   The name of the Normative Type being defined.
 
-[pvDataField]{.user}
+/<pvDataField/>
 :   A choice of terms defining a pvData field
 
 :opt
 :   Indicates that the preceding field is optional in the Normative
     Type.
 
-// [commentText]{.user}
+// /<commentText/>
 :   A field production element may be followed by a comment.
 
 In most cases a Normative Type definition will be of the form
@@ -425,12 +425,12 @@ In most cases a Normative Type definition will be of the form
 
 where:
 
-[ntfieldChoice]{.user}
+/<ntfieldChoice/>
 :   Terminal or non-terminal terms, possibly separated by \|, from the
     valid [Normative Type Fields](#normative-type-fields) as defined
     below.
 
-[fieldName]{.user}
+/<fieldName/>
 :   The identifier of the field. Usually a terminal label.
 
 For example, a definition meeting this pattern would be
@@ -1520,7 +1520,7 @@ value
 
 An NTTable instance represents a table of data. The column data is given
 in scalar arrays in the structure field `value`, and the column
-headings are given in field `labels`. Each [colname]{.user}
+headings are given in field `labels`. Each /<colname/>
 scalar array field of `value` contains the data for the column
 corresponding to the same indexed element of the `labels` field.
 Agents SHOULD use the elements of `labels` as the column
